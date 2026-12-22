@@ -29,15 +29,7 @@ export async function isAngularProject(): Promise<boolean> {
 
 async function getWebviewContent(webview: vscode.Webview, extensionUri: vscode.Uri): Promise<string> {
 	try {
-		const components: Component[] = getComponentConnections(await getComponents());
-		await getRoutes(components);
 		const nonce = getNonce();
-		const graphData = JSON.stringify(components.map(component => ({
-			name: component.name,
-			routes: component.routes,
-			connected: component.connected.map(connected => connected.name)
-		}))).replace(/</g, '\\u003c');
-
 		const htmlDirectory = vscode.Uri.joinPath(extensionUri, 'src', 'html');
 		const htmlPath = path.join(htmlDirectory.fsPath, 'index.html');
 		const styleUri = webview.asWebviewUri(vscode.Uri.joinPath(htmlDirectory, 'css', 'webview.css'));
@@ -48,11 +40,7 @@ async function getWebviewContent(webview: vscode.Webview, extensionUri: vscode.U
 			.replace(/{{cspSource}}/g, webview.cspSource)
 			.replace(/{{styleUri}}/g, styleUri.toString())
 			.replace(/{{scriptUri}}/g, scriptUri.toString())
-			.replace(/{{nonce}}/g, nonce)
-			.replace('{{graphData}}', graphData);
-		const debugHtmlPath = path.join(os.tmpdir(), `angular-roadmap-webview-${Date.now()}.html`);
-		fs.writeFileSync(debugHtmlPath, html, 'utf8');
-		console.info(`Angular Roadmap generated webview HTML: ${debugHtmlPath}`);
+			.replace(/{{nonce}}/g, nonce);
 		return html;
 
 	} catch (error) {
@@ -90,9 +78,23 @@ export function activate(context: vscode.ExtensionContext) {
 				'roadmap',
 				'Angular Roadmap',
 				vscode.ViewColumn.One,
-				{ localResourceRoots: [vscode.Uri.joinPath(context.extensionUri, 'src', 'html')] }
+				{ enableScripts: true, localResourceRoots: [vscode.Uri.joinPath(context.extensionUri, 'src', 'html')] }
 			);
 
+			const components: Component[] = getComponentConnections(await getComponents());
+			await getRoutes(components);
+			panel.webview.onDidReceiveMessage(message => {
+				if (message?.command === 'ready') {
+					void panel.webview.postMessage({
+						command: 'updateData',
+						payload: components.map(component => ({
+							name: component.name,
+							routes: component.routes,
+							connected: component.connected.map(connected => connected.name)
+						}))
+					});
+				}
+			});
 			panel.webview.html = await getWebviewContent(panel.webview, context.extensionUri);
 		});
 	});

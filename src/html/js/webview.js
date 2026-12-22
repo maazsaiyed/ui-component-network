@@ -1,5 +1,5 @@
 (() => {
-	const components = window.ROADMAP_COMPONENTS || [];
+	let components = [];
 	const svg = document.getElementById('graph');
 	const ns = 'http://www.w3.org/2000/svg';
 	const cardW = 190, cardH = 68, gapX = 100, gapY = 32, pad = 42;
@@ -15,6 +15,7 @@
 		list.appendChild(item);
 	}
 	function fillDebugLists() {
+		for (const id of ['component-list', 'connection-list', 'route-list']) document.getElementById(id).replaceChildren();
 		for (const component of components) {
 			appendItem(document.getElementById('component-list'), component.name);
 			appendItem(document.getElementById('connection-list'), `${component.name} → ${component.connected.length ? component.connected.join(', ') : 'no detected components'}`);
@@ -22,11 +23,8 @@
 		}
 	}
 	function draw() {
+		svg.replaceChildren();
 		if (!components.length) {
-			const empty = document.createElement('div');
-			empty.className = 'empty';
-			empty.textContent = 'No Angular components were found in this workspace.';
-			svg.parentElement.replaceChild(empty, svg);
 			document.getElementById('summary').textContent = 'No components found';
 			return;
 		}
@@ -79,8 +77,14 @@
 		const subtitleText = el('text', { x: point.x + 14, y: point.y + 55, class: 'node-subtitle' }); subtitleText.textContent = subtitle.length > 27 ? `${subtitle.slice(0, 24)}…` : subtitle; group.appendChild(subtitleText);
 		svg.appendChild(group);
 	}
-	draw();
-	fillDebugLists();
+	window.addEventListener('message', event => {
+		if (event.data?.command !== 'updateData') return;
+		components = Array.isArray(event.data.payload) ? event.data.payload : [];
+		draw();
+		fillDebugLists();
+	});
+	const vscode = acquireVsCodeApi();
+	vscode.postMessage({ command: 'ready' });
 	document.getElementById('zoom-in').addEventListener('click', () => { scale = Math.min(2, scale + .15); svg.style.zoom = String(scale); });
 	document.getElementById('zoom-out').addEventListener('click', () => { scale = Math.max(.45, scale - .15); svg.style.zoom = String(scale); });
 	document.getElementById('fit').addEventListener('click', () => { scale = 1; svg.style.zoom = '1'; });
