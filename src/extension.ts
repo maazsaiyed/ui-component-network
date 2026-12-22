@@ -81,21 +81,38 @@ export function activate(context: vscode.ExtensionContext) {
 				{ enableScripts: true, localResourceRoots: [vscode.Uri.joinPath(context.extensionUri, 'src', 'html')] }
 			);
 
-			const components: Component[] = getComponentConnections(await getComponents());
-			await getRoutes(components);
+			let webviewReady = false;
+			let projectData: Array<{ name: string; routes: string[]; connected: string[] }> | undefined;
+			let loadError: string | undefined;
 			panel.webview.onDidReceiveMessage(message => {
 				if (message?.command === 'ready') {
-					void panel.webview.postMessage({
-						command: 'updateData',
-						payload: components.map(component => ({
-							name: component.name,
-							routes: component.routes,
-							connected: component.connected.map(connected => connected.name)
-						}))
-					});
+					webviewReady = true;
+					sendProjectData();
+					if (loadError) void panel.webview.postMessage({ command: 'loadError', payload: loadError });
 				}
 			});
 			panel.webview.html = await getWebviewContent(panel.webview, context.extensionUri);
+
+			function sendProjectData(): void {
+				if (webviewReady && projectData) {
+					void panel.webview.postMessage({ command: 'updateData', payload: projectData });
+				}
+			}
+
+			try {
+				const components: Component[] = getComponentConnections(await getComponents());
+				await getRoutes(components);
+				projectData = components.map(component => ({
+					name: component.name,
+					routes: component.routes,
+					connected: component.connected.map(connected => connected.name)
+				}));
+				sendProjectData();
+			} catch (error) {
+				loadError = String(error);
+				if (webviewReady) void panel.webview.postMessage({ command: 'loadError', payload: loadError });
+				vscode.window.showErrorMessage(`Failed to collect Angular component data: ${error}`);
+			}
 		});
 	});
 

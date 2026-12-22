@@ -10,14 +10,21 @@
 <body>
 	<header><div class="kicker">Angular roadmap</div><h1>Component dependency map</h1><div class="subtitle">Routes and template references arranged from left to right</div></header>
 	<main>
+		<div id="loading-screen" class="loading-screen" role="status" aria-live="polite">
+			<div class="spinner" aria-hidden="true"></div>
+			<strong>Building your Angular component map</strong>
+			<span>Finding components, connections, and routes…</span>
+		</div>
+		<div id="app-content" hidden>
 		<div class="toolbar"><strong id="summary">Building dependency map…</strong><button id="zoom-out" title="Zoom out" aria-label="Zoom out">−</button><button id="zoom-in" title="Zoom in" aria-label="Zoom in">+</button><button id="fit" title="Fit graph" aria-label="Fit graph">Fit</button></div>
 		<div class="graph-shell"><svg id="graph" role="img" aria-label="Left to right component dependency graph"></svg></div>
-		<div class="legend"><span><i class="dot"></i>Route entry</span><span><i class="dot component"></i>Component</span><span>Arrow shows a template connection</span></div>
+		<div class="legend"><span><i class="dot route"></i>Route entry</span><span><i class="dot component"></i>Component</span><span><i class="line"></i>Template connection</span></div>
 		<section class="debug"><h2>Debug details</h2><div class="debug-grid">
 			<section><h3>1. Components identified</h3><ul id="component-list"></ul></section>
 			<section><h3>2. Connected components</h3><ul id="connection-list"></ul></section>
 			<section><h3>3. Routes and connected components</h3><ul id="route-list"></ul></section>
 		</div></section>
+		</div>
 	</main>
 	<script nonce="{{nonce}}" src="{{scriptUri}}"></script>
 </body>

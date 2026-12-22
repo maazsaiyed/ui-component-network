@@ -15,24 +15,28 @@ header { padding: 22px 28px 16px; border-bottom: 1px solid var(--border); backgr
 h1 { margin: 5px 0 4px; font-size: 22px; font-weight: 600; }
 .subtitle { color: var(--muted); }
 main { padding: 18px 24px 30px; }
+[hidden] { display: none !important; }
+.loading-screen { display: flex; min-height: 430px; flex-direction: column; align-items: center; justify-content: center; gap: 10px; color: var(--muted); text-align: center; }
+.loading-screen strong { color: var(--text); font-size: 15px; }
+.spinner { width: 30px; height: 30px; margin-bottom: 5px; border: 3px solid var(--border); border-top-color: var(--accent); border-radius: 50%; animation: roadmap-spin .8s linear infinite; }
+@keyframes roadmap-spin { to { transform: rotate(360deg); } }
 .toolbar { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
 .toolbar strong { margin-right: auto; font-size: 13px; }
 button { color: var(--text); background: var(--panel); border: 1px solid var(--border); border-radius: 5px; padding: 6px 10px; cursor: pointer; }
 button:hover { border-color: var(--accent); }
-.graph-shell { overflow: auto; min-height: 430px; border: 1px solid var(--border); border-radius: 8px; background-color: var(--panel); background-image: radial-gradient(var(--border) .7px, transparent .7px); background-size: 18px 18px; }
-#graph { display: block; min-width: 100%; }
-.edge { fill: none; stroke: var(--vscode-input-border, #777); stroke-width: 1.6; opacity: .75; }
-.node-card { fill: var(--vscode-editor-background); stroke: var(--border); stroke-width: 1.2; }
-.node-card.route-node { stroke: var(--accent); stroke-width: 1.7; }
-.node-accent { fill: var(--accent); }
-.node-title { fill: var(--text); font: 600 12px var(--vscode-font-family); }
-.node-subtitle { fill: var(--muted); font: 10px var(--vscode-font-family); }
-.node-type { fill: var(--accent); font: 700 9px var(--vscode-font-family); letter-spacing: .7px; }
+.graph-shell { overflow: auto; min-height: 430px; border: 1px solid var(--border); border-radius: 8px; background-color: rgb(30, 30, 30); background-image: radial-gradient(#555 .7px, transparent .7px); background-size: 18px 18px; }
+#graph { display: block; min-width: 100%; background-color: rgb(30, 30, 30); }
+.edge { fill: none; stroke: #fff; stroke-width: 1.6; opacity: .9; }
+.route-node { fill: rgb(92, 184, 0); stroke: rgb(92, 184, 0); }
+.component-node { fill: rgb(0, 148, 182); stroke: rgb(0, 148, 182); }
+.node-label { fill: #fff; font: 600 12px var(--vscode-font-family); }
 .empty { display: grid; min-height: 390px; place-items: center; color: var(--muted); text-align: center; }
 .legend { display: flex; gap: 18px; margin: 12px 2px 0; color: var(--muted); font-size: 11px; }
 .legend span { display: inline-flex; align-items: center; gap: 7px; }
-.dot { width: 9px; height: 9px; border: 1px solid var(--accent); border-radius: 3px; }
-.dot.component { border-color: var(--border); }
+.dot { width: 9px; height: 9px; border: 1px solid transparent; border-radius: 3px; }
+.dot.route { background: rgb(92, 184, 0); }
+.dot.component { background: rgb(0, 148, 182); }
+.line { width: 16px; height: 2px; background: #fff; }
 .debug { margin-top: 26px; padding-top: 18px; border-top: 1px solid var(--border); }
 .debug h2 { margin: 0 0 14px; font-size: 16px; }
 .debug-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }

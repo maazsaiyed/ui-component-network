@@ -1,71 +1,33 @@
-# angular-roadmap README
+# Angular Roadmap
 
-This is the README for your extension "angular-roadmap". After writing up a brief description, we recommend including the following sections.
+Angular Roadmap is a Visual Studio Code extension that scans an Angular workspace and displays a left-to-right component dependency map.
 
 ## Features
 
-Describe specific features of your extension including screenshots of your extension in action. Image paths are relative to this README file.
+- Discovers Angular component classes from `*.component.ts` files.
+- Detects component references in inline templates and `templateUrl` HTML files by matching Angular selectors.
+- Reads route declarations and associates route paths with components.
+- Shows route nodes, component nodes, and their connections in a webview.
+- Includes zoom controls and debug lists for discovered components, connections, and routes.
 
-For example if there is an image subfolder under your extension project workspace:
+The graph uses a dark `rgb(30, 30, 30)` background. Route nodes are green (`rgb(92, 184, 0)`), component nodes are teal (`rgb(0, 148, 182)`), and node labels and edges are white.
 
-\!\[feature X\]\(images/feature-x.png\)
+## Usage
 
-> Tip: Many popular extensions utilize animations. This is an excellent way to show off your extension! We recommend short, focused animations that are easy to follow.
+1. Open an Angular project folder in VS Code.
+2. Run **Angular Roadmap: Generate Roadmap** from the Command Palette.
+3. View the component map in the opened webview.
 
 ## Requirements
 
-If you have any requirements or dependencies, add a section describing those and how to install and configure them.
+The workspace must contain a `package.json` that declares `@angular/core` or `@angular/cli`.
 
-## Extension Settings
+## Current limitations
 
-Include if your extension adds any VS Code settings through the `contributes.configuration` extension point.
+- Component connections are detected from selectors referenced in templates. Navigation triggered by click handlers or router code is not currently analyzed.
+- Route parsing supports common static route arrays, including nested `children`, `component`, and `loadComponent` declarations. Dynamic route configurations may not be detected.
+- The graph is a directed graph and may contain cycles.
 
-For example:
+## Development
 
-This extension contributes the following settings:
-
-* `myExtension.enable`: Enable/disable this extension.
-* `myExtension.thing`: Set to `blah` to do something.
-
-## Known Issues
-
-Calling out known issues can help limit users opening duplicate issues against your extension.
-
-## Release Notes
-
-Users appreciate release notes as you update your extension.
-
-### 1.0.0
-
-Initial release of ...
-
-### 1.0.1
-
-Fixed issue #.
-
-### 1.1.0
-
-Added features X, Y, and Z.
-
----
-
-## Following extension guidelines
-
-Ensure that you've read through the extensions guidelines and follow the best practices for creating your extension.
-
-* [Extension Guidelines](https://code.visualstudio.com/api/references/extension-guidelines)
-
-## Working with Markdown
-
-You can author your README using Visual Studio Code. Here are some useful editor keyboard shortcuts:
-
-* Split the editor (`Cmd+\` on macOS or `Ctrl+\` on Windows and Linux).
-* Toggle preview (`Shift+Cmd+V` on macOS or `Shift+Ctrl+V` on Windows and Linux).
-* Press `Ctrl+Space` (Windows, Linux, macOS) to see a list of Markdown snippets.
-
-## For more information
-
-* [Visual Studio Code's Markdown Support](http://code.visualstudio.com/docs/languages/markdown)
-* [Markdown Syntax Reference](https://help.github.com/articles/markdown-basics/)
-
-**Enjoy!**
+Run `npm install`, then press **F5** in VS Code to launch the Extension Development Host. The extension build command is `npm run compile`.
