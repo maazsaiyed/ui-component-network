@@ -1,9 +1,18 @@
 # Change Log
 
-All notable changes to the "angular-roadmap" extension will be documented in this file.
+All notable changes to the "ui-component-network" extension will be documented in this file.
 
 Check [Keep a Changelog](http://keepachangelog.com/) for recommendations on how to structure this file.
 
-## [Unreleased]
+## [1.0.0]
 
-- Initial release
+### Added
+
+- Angular workspace detection and component discovery.
+- Component template connection detection for inline and external templates.
+- Static route parsing and static `routerLink` connection detection.
+- Route discovery from common route and routing files, including inline `RouterModule.forRoot()` and `forChild()` arrays.
+- Left-to-right webview graph with route and component nodes, directional edges, and zoom controls.
+- Loading and error states while project data is collected.
+- Graph summary and route/component legend, with a dark canvas and distinct node colors.
+- Full-height graph view and an illustrative graph preview in the README.

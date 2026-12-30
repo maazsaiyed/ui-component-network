@@ -1,8 +1,8 @@
 {
-  "name": "angular-roadmap",
-  "displayName": "Angular Roadmap",
+  "name": "ui-component-network",
+  "displayName": "UI Component Network",
   "description": "",
-  "version": "0.0.1",
+  "version": "1.0.0",
   "engines": {
     "vscode": "^1.110.0"
   },
@@ -14,8 +14,8 @@
   "contributes": {
     "commands": [
       {
-        "command": "angular-roadmap.generateRoadmap",
-        "title": "Generate Roadmap"
+        "command": "ui-component-network.generateRoadmap",
+        "title": "UI Component Network: Generate Map"
       }
     ]
   },

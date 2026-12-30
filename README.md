@@ -1,33 +1,33 @@
-# Angular Roadmap
+# UI Component Network
 
-Angular Roadmap is a Visual Studio Code extension that scans an Angular workspace and displays a left-to-right component dependency map.
+See how the components in your Angular project fit together. UI Component Network opens a visual map in VS Code so you can follow routes into components and see which components use other components.
 
-## Features
+## Get started
 
-- Discovers Angular component classes from `*.component.ts` files.
-- Detects component references in inline templates and `templateUrl` HTML files by matching Angular selectors.
-- Reads route declarations and associates route paths with components.
-- Shows route nodes, component nodes, and their connections in a webview.
-- Includes zoom controls and debug lists for discovered components, connections, and routes.
+1. Open your Angular project in VS Code.
+2. Open the Command Palette with **Cmd+Shift+P** on macOS or **Ctrl+Shift+P** on Windows and Linux.
+3. Run **UI Component Network: Generate Map**.
+4. Explore the map in the UI Component Network tab.
 
-The graph uses a dark `rgb(30, 30, 30)` background. Route nodes are green (`rgb(92, 184, 0)`), component nodes are teal (`rgb(0, 148, 182)`), and node labels and edges are white.
+## Example
 
-## Usage
+Illustrative preview using sample project data:
 
-1. Open an Angular project folder in VS Code.
-2. Run **Angular Roadmap: Generate Roadmap** from the Command Palette.
-3. View the component map in the opened webview.
+![UI Component Network example graph using sample data](images/roadmap-example.svg)
+
+## Reading the map
+
+- Green nodes represent routes.
+- Teal nodes represent components.
+- Arrows show the direction between routes and components.
+- Use **+** and **−** to zoom, or choose **Fit** to reset the view.
+
+The map fills the available view. Scroll within it to explore larger projects.
 
 ## Requirements
 
-The workspace must contain a `package.json` that declares `@angular/core` or `@angular/cli`.
+Open an Angular project that includes Angular in its project dependencies.
 
-## Current limitations
+## Notes
 
-- Component connections are detected from selectors referenced in templates. Navigation triggered by click handlers or router code is not currently analyzed.
-- Route parsing supports common static route arrays, including nested `children`, `component`, and `loadComponent` declarations. Dynamic route configurations may not be detected.
-- The graph is a directed graph and may contain cycles.
-
-## Development
-
-Run `npm install`, then press **F5** in VS Code to launch the Extension Development Host. The extension build command is `npm run compile`.
+The map is built from the project files. Some navigation created dynamically by application code may not appear.

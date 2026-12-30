@@ -9,21 +9,6 @@
 		for (const [key, value] of Object.entries(attrs)) node.setAttribute(key, String(value));
 		return node;
 	};
-	
-	function appendItem(list, text) {
-		const item = document.createElement('li');
-		item.textContent = text;
-		list.appendChild(item);
-	}
-
-	function fillDebugLists() {
-		for (const id of ['component-list', 'connection-list', 'route-list']) document.getElementById(id).replaceChildren();
-		for (const component of components) {
-			appendItem(document.getElementById('component-list'), component.name);
-			appendItem(document.getElementById('connection-list'), `${component.name} → ${component.connected.length ? component.connected.join(', ') : 'no detected components'}`);
-			appendItem(document.getElementById('route-list'), `${component.name}: ${component.routes.length ? component.routes.map(route => `/${route}`).join(', ') : 'no detected route'}`);
-		}
-	}
 
 	function draw() {
 		svg.replaceChildren();
@@ -35,8 +20,15 @@
 		const routes = components.flatMap(component => component.routes.map(route => ({ key: `${component.name}|${route}`, route, component })));
 		const ids = [...routes.map(item => item.key), ...components.map(component => component.name)];
 		const pairs = [];
+		const routeByPath = new Map(routes.map(route => [route.route.replace(/^\/+|\/+$/g, ''), route]));
 		for (const item of routes) pairs.push([item.key, item.component.name]);
-		for (const component of components) for (const target of component.connected) if (byName.has(target)) pairs.push([component.name, target]);
+		for (const component of components) {
+			for (const target of component.connected) if (byName.has(target)) pairs.push([component.name, target]);
+			for (const routePath of component.routeLinks || []) {
+				const route = routeByPath.get(routePath.replace(/^\/+|\/+$/g, ''));
+				if (route) pairs.push([component.name, route.key]);
+			}
+		}
 		const layers = new Map(ids.map(id => [id, 0]));
 		for (let pass = 0; pass < ids.length; pass++) {
 			let changed = false;
@@ -69,7 +61,7 @@
 		}
 		drawRoutes(routes, pos);
 		drawComponents(pos);
-		document.getElementById('summary').textContent = `${components.length} components · ${routes.length} route entries · ${pairs.length} connections`;
+		document.getElementById('summary').textContent = `${components.length} components · ${routes.length} routes`;
 	}
 
 	function drawRoutes(routes, positions) {
@@ -112,7 +104,6 @@
 		if (event.data?.command === 'updateData') {
 			components = Array.isArray(event.data.payload) ? event.data.payload : [];
 			draw();
-			fillDebugLists();
 			document.getElementById('loading-screen').hidden = true;
 			document.getElementById('app-content').hidden = false;
 		}
