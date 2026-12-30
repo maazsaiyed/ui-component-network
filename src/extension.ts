@@ -45,7 +45,7 @@ async function getWebviewContent(webview: vscode.Webview, extensionUri: vscode.U
 		// Create the nonce used to authorize webview scripts in the CSP.
 		const nonce = getNonce();
 		// Resolve the directory that contains the HTML, stylesheet, and renderer.
-		const htmlDirectory = vscode.Uri.joinPath(extensionUri, 'src', 'html');
+		const htmlDirectory = vscode.Uri.joinPath(extensionUri, 'out', 'html');
 		// Build the path for reading the HTML template from disk.
 		const htmlPath = path.join(htmlDirectory.fsPath, 'index.html');
 		// Map extension asset files to URIs that the webview can load.
@@ -105,7 +105,7 @@ export function activate(context: vscode.ExtensionContext) {
 				'roadmap',
 				'UI Component Network',
 				vscode.ViewColumn.One,
-				{ enableScripts: true, localResourceRoots: [vscode.Uri.joinPath(context.extensionUri, 'src', 'html')] }
+				{ enableScripts: true, localResourceRoots: [vscode.Uri.joinPath(context.extensionUri, 'out', 'html')] }
 			);
 
 			// Track page readiness so data is never posted before its listener exists.
