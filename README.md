@@ -13,7 +13,7 @@ See how the components in your Angular project fit together. UI Component Networ
 
 Illustrative preview using sample project data:
 
-![UI Component Network example graph using sample data](images/roadmap-example.svg)
+![UI Component Network example graph using sample data](images/roadmap-example.png)
 
 ## Reading the map
 

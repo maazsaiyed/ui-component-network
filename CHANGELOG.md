@@ -4,6 +4,12 @@ All notable changes to the "ui-component-network" extension will be documented i
 
 Check [Keep a Changelog](http://keepachangelog.com/) for recommendations on how to structure this file.
 
+## [1.0.1]
+
+### Fixed
+
+- Ensure the extension runtime includes TypeScript and activates the Generate Map command.
+
 ## [1.0.0]
 
 ### Added

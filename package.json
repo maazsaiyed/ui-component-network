@@ -2,14 +2,22 @@
   "name": "ui-component-network",
   "displayName": "UI Component Network",
   "description": "",
-  "version": "1.0.0",
+  "version": "1.0.1",
+  "publisher": "saiyedmaaz",
+  "license": "MIT",
   "engines": {
     "vscode": "^1.110.0"
   },
   "categories": [
     "Other"
   ],
-  "activationEvents": [],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/maazsaiyed/ui-component-network.git"
+  },
+  "activationEvents": [
+    "onCommand:ui-component-network.generateRoadmap"
+  ],
   "main": "./out/extension.js",
   "contributes": {
     "commands": [
@@ -34,8 +42,9 @@
     "@vscode/test-cli": "^0.0.12",
     "@vscode/test-electron": "^2.5.2",
     "eslint": "^9.39.3",
-    "typescript": "^5.9.3",
     "typescript-eslint": "^8.56.1"
   },
-  "dependencies": {}
+  "dependencies": {
+    "typescript": "^5.9.3"
+  }
 }

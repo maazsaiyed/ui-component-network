@@ -1,0 +1,55 @@
+name: Publish UI Component Network
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install system dependencies
+        run: sudo apt-get update && sudo apt-get install --yes xvfb
+      - name: Install dependencies
+        run: npm ci
+      - name: Compile and run checks
+        run: xvfb-run -a npm test
+      - name: Verify Marketplace publisher is configured
+        run: |
+          node -e 'if (!require("./package.json").publisher) { console.error("Set package.json publisher to your VS Code Marketplace publisher ID."); process.exit(1); }'
+      - name: Package extension
+        run: npx --yes @vscode/vsce package --out ui-component-network-$(node -p "require('./package.json').version").vsix
+      - name: Upload VSIX artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ui-component-network-vsix-${{ github.run_id }}
+          path: ui-component-network-*.vsix
+          if-no-files-found: error
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - name: Download VSIX artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: ui-component-network-vsix-${{ github.run_id }}
+          path: release
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Publish to Visual Studio Marketplace
+        run: npx --yes @vscode/vsce publish --packagePath release/*.vsix --oidc --skip-duplicate
